@@ -1,0 +1,17 @@
+{
+  "name": "Splash Dash",
+  "short_name": "Splash Dash",
+  "description": "Race duck floats down a tropical water slide.",
+  "id": "./",
+  "scope": "./",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#12bcf2",
+  "theme_color": "#097adb",
+  "icons": [
+    {"src":"icon-192.png","sizes":"192x192","type":"image/png"},
+    {"src":"icon-512.png","sizes":"512x512","type":"image/png"},
+    {"src":"maskable.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+  ]
+}

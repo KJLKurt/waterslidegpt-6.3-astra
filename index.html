@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#097adb" />
+    <meta
+      name="description"
+      content="Surf the curves, catch boosts and race twelve rivals through a tropical water park."
+    />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon-192.png" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <title>Splash Dash</title>
+  </head>
+  <body data-page="home">
+    <div id="cover"></div>
+    <canvas id="game" aria-label="Splash Dash 3D waterslide course"></canvas>
+    <main id="home" class="screen">
+      <div class="top-tools">
+        <button class="round" id="sound" aria-label="Mute audio"><i data-icon="sound"></i></button>
+        <button class="round" id="settings" aria-label="Settings"><i data-icon="settings"></i></button>
+      </div>
+      <h1 id="logo" aria-label="Splash Dash"></h1>
+      <div class="actions">
+        <button id="play" class="gold"><i data-icon="play"></i><span>Play Race</span></button>
+        <button id="practice" role="switch" aria-checked="false">
+          <i data-icon="buoy"></i>Practice<span class="switch"></span>
+        </button>
+      </div>
+      <button id="rider" class="pill"><i data-icon="shirt"></i>Rider</button>
+      <div id="best">
+        <i data-icon="trophy"></i><span>Best time<strong id="best-time">--:--.--</strong></span>
+      </div>
+    </main>
+    <div id="hud" class="screen" hidden>
+      <div class="metrics">
+        <div class="place"><strong id="rank">13</strong>/13</div>
+        <div class="stats">
+          <div><i data-icon="timer"></i><b id="time">00:00.00</b></div>
+          <div class="bar"><span id="fill"></span><i data-icon="flag"></i></div>
+          <b id="progress">0%</b>
+          <div class="velocity"><b id="speed">0</b> km/h</div>
+        </div>
+        <button class="round" id="pause" aria-label="Pause"><i data-icon="pause"></i></button>
+      </div>
+      <div id="streaks"></div>
+      <div id="countdown"></div>
+      <div id="notice" aria-live="polite"></div>
+      <div id="hints"></div>
+      <div id="controls">
+        <div
+          id="stick"
+          role="slider"
+          aria-label="Steer"
+          aria-valuemin="-1"
+          aria-valuemax="1"
+          aria-valuenow="0"
+        >
+          <i data-icon="left"></i><i data-icon="right"></i>
+          <div id="thumb"></div>
+        </div>
+        <button id="jump"><i data-icon="up"></i>Jump</button>
+      </div>
+    </div>
+    <div id="overlay" class="screen" hidden>
+      <section class="panel" id="options" aria-label="Settings" hidden>
+        <div class="heading">
+          <h2>Settings</h2>
+          <button class="round close" aria-label="Close settings"><i data-icon="close"></i></button>
+        </div>
+        <div class="rows">
+          <label
+            >Graphics<select id="graphics">
+              <option value="auto">Auto</option>
+              <option value="low">Low</option>
+            </select></label
+          >
+          <label>Sensitivity <input type="range" id="sensitivity" min="0.55" max="1.55" step=".05" /></label>
+          <div id="toggles"></div>
+        </div>
+      </section>
+      <section class="panel" id="locker" aria-label="Choose rider" hidden>
+        <div class="heading">
+          <h2>Rider</h2>
+          <button class="round close" aria-label="Close rider selection"><i data-icon="close"></i></button>
+        </div>
+        <div id="model"></div>
+        <div class="selection">
+          <button class="round" id="previous" aria-label="Previous rider"><i data-icon="left"></i></button>
+          <h3 id="style-name"></h3>
+          <button class="round" id="next" aria-label="Next rider"><i data-icon="right"></i></button>
+        </div>
+        <button class="gold" id="choose">Select</button>
+      </section>
+      <section class="panel compact" id="paused" hidden>
+        <h2>Paused</h2>
+        <div class="help">Steer for gold speed pads. Jump from the purple lane to take the shortcut.</div>
+        <button class="gold" id="resume"><i data-icon="play"></i>Resume</button>
+        <button class="pill" id="options-game"><i data-icon="settings"></i>Settings</button>
+        <div class="pair">
+          <button class="pill retry"><i data-icon="retry"></i>Restart</button
+          ><button class="pill menu"><i data-icon="home"></i>Menu</button>
+        </div>
+      </section>
+      <section class="panel compact" id="results" hidden>
+        <h2 id="outcome"></h2>
+        <div id="finish-place"></div>
+        <div class="result-times">
+          <span>Time<b id="final-time"></b></span><span>Best time<b id="record"></b></span>
+        </div>
+        <div id="reward"></div>
+        <button class="gold retry"><i data-icon="retry"></i>Race again</button>
+        <button class="pill menu"><i data-icon="home"></i>Main menu</button>
+      </section>
+    </div>
+    <div id="celebrate"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
